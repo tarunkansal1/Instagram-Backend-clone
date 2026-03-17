@@ -1,0 +1,21 @@
+package com.tarun.instagram_clone.dto.response;
+
+import lombok.*;
+
+@Setter
+@Getter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class ApiResponse {
+    private boolean success;
+    private String message;
+
+    public static ApiResponse success(String message) {
+        return ApiResponse.builder().success(true).message(message).build();
+    }
+
+    public static ApiResponse error(String message) {
+        return ApiResponse.builder().success(false).message(message).build();
+    }
+}
